@@ -11,7 +11,8 @@
     "deploy": "cf deploy --prebuilt --no-provision",
     "typecheck": "tsc --noEmit",
     "smoke": "node scripts/smoke-worker.mjs && node scripts/test-worker-delivery.mjs",
-    "check:limits": "node scripts/check-worker-limits.mjs"
+    "check:limits": "node scripts/check-worker-limits.mjs",
+    "smoke:dev": "node scripts/smoke-dev.mjs"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.11",

@@ -12,6 +12,7 @@ Use Node.js 24 and npm. From the repository root, run `npm ci` and `npm run dev`
 npm test
 npm run lint
 npm run typecheck
+npm run smoke:dev
 npm run build
 npm run smoke
 npm run check:limits

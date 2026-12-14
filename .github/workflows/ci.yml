@@ -41,6 +41,9 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
+      - name: Verify development Worker
+        run: npm run smoke:dev
+
       - name: Build
         run: npm run build
 
