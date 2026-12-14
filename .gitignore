@@ -34,8 +34,13 @@ yarn-error.log*
 .env*
 !.env.example
 
-# vercel
-.vercel
+# Local Workers build output and credentials
+/dist/
+/.wrangler/
+/.vinext/
+/.cloudflare/
+.dev.vars*
+!.dev.vars.example
 
 # typescript
 *.tsbuildinfo

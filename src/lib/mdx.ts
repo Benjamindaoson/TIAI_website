@@ -1,89 +1,31 @@
-import fs from 'fs'
-import path from 'path'
-import { parseFrontmatter, type FrontmatterData } from './frontmatter'
+import type { ComponentType } from 'react'
+import type { FrontmatterData } from './frontmatter'
 
-const postsDir = path.join(process.cwd(), 'content/posts')
+// Vite embeds metadata and compiles trusted repository MDX during the build.
+const modules = import.meta.glob<{ default: ComponentType; metadata: FrontmatterData }>(
+  '/content/posts/*.mdx', { eager: true },
+)
 
-function readPostsDir(): string[] {
-  if (!fs.existsSync(postsDir)) return []
-  return fs.readdirSync(postsDir)
+const posts = Object.entries(modules).flatMap(([path, { default: Content, metadata: data }]) => {
+  const match = path.match(/\/\d{4}-\d{2}-\d{2}-(.+)\.(en|zh)\.mdx$/)
+  if (!match) return []
+  const [, slug, lang] = match
+  const text = (key: string) => typeof data[key] === 'string' ? data[key] : ''
+  return [{
+    slug, lang, title: text('title'), date: text('date'), author: text('author'),
+    excerpt: text('excerpt'), tags: Array.isArray(data.tags) ? data.tags : [],
+    Content,
+  }]
+}).sort((a, b) => b.date.localeCompare(a.date))
+
+export function getAllPostMeta(lang: string) {
+  return posts.filter(post => post.lang === lang)
 }
 
-export interface PostMeta {
-  slug: string
-  title: string
-  date: string
-  author: string
-  tags: string[]
-  excerpt: string
-  lang: string
+export function getPost(slug: string, lang: string) {
+  return posts.find(post => post.slug === slug && post.lang === lang) ?? null
 }
 
-export interface Post extends PostMeta {
-  content: string
-}
-
-function parseFilename(filename: string): { slug: string; lang: string } | null {
-  // Format: YYYY-MM-DD-slug.lang.mdx
-  const match = filename.match(/^\d{4}-\d{2}-\d{2}-(.+)\.(en|zh)\.mdx$/)
-  if (!match) return null
-  return { slug: match[1], lang: match[2] }
-}
-
-export function getAllPostMeta(lang: string): PostMeta[] {
-  const files = readPostsDir()
-  return files
-    .map((filename) => {
-      const parsed = parseFilename(filename)
-      if (!parsed || parsed.lang !== lang) return null
-      const raw = fs.readFileSync(path.join(postsDir, filename), 'utf-8')
-      const { data } = parseFrontmatter(raw)
-      return {
-        slug: parsed.slug,
-        lang: parsed.lang,
-        title: getString(data, 'title'),
-        date: getString(data, 'date'),
-        author: getString(data, 'author'),
-        tags: getStringArray(data, 'tags'),
-        excerpt: getString(data, 'excerpt'),
-      } satisfies PostMeta
-    })
-    .filter((p): p is PostMeta => p !== null)
-    .sort((a, b) => b.date.localeCompare(a.date))
-}
-
-export function getPost(slug: string, lang: string): Post | null {
-  const filename = readPostsDir().find((f) => {
-    const parsed = parseFilename(f)
-    return parsed?.slug === slug && parsed?.lang === lang
-  })
-  if (!filename) return null
-  const raw = fs.readFileSync(path.join(postsDir, filename), 'utf-8')
-  const { data, content } = parseFrontmatter(raw)
-  return {
-    slug,
-    lang,
-    content,
-    title: getString(data, 'title'),
-    date: getString(data, 'date'),
-    author: getString(data, 'author'),
-    tags: getStringArray(data, 'tags'),
-    excerpt: getString(data, 'excerpt'),
-  }
-}
-
-export function getAllSlugs(): { slug: string; lang: string }[] {
-  return readPostsDir()
-    .map(parseFilename)
-    .filter((p): p is { slug: string; lang: string } => p !== null)
-}
-
-function getString(data: FrontmatterData, key: string) {
-  const value = data[key]
-  return typeof value === 'string' ? value : ''
-}
-
-function getStringArray(data: FrontmatterData, key: string) {
-  const value = data[key]
-  return Array.isArray(value) ? value : []
+export function getAllSlugs() {
+  return posts.map(({ slug, lang }) => ({ slug, lang }))
 }

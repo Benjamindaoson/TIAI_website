@@ -1,64 +1,26 @@
-# Texas Institute of Artificial Intelligence Website
+# Texas Institute of Artificial Intelligence
 
-Official website for `texasinstituteofai.org`, built with Next.js 16 and `next-intl` (`/en`, `/zh`).
+The bilingual institutional website at [texasaiinstitute.org](https://texasaiinstitute.org) uses the App Router, next-intl and vinext on Cloudflare Workers Free. The production Worker is `tiai-website`.
 
-## Local Development
+## Run locally
 
-```bash
-npm install
-npm run dev
-```
+Use Node.js 24 and npm. From the repository root, run `npm ci` and `npm run dev`. Open the address printed by Vite. Copy `.env.example` to `.env.local` for public build settings and `.dev.vars.example` to `.dev.vars` for private local Worker settings.
 
-Open `http://localhost:3000`.
+## Verify the production build
 
-## Production Domain
-
-Set:
-
-```bash
-NEXT_PUBLIC_SITE_URL=https://texasinstituteofai.org
-```
-
-This value is used by:
-- canonical URLs
-- hreflang alternates
-- `robots.txt`
-- `sitemap.xml`
-
-## Production Environment Variables
-
-- `NEXT_PUBLIC_SITE_URL`
-- `ADMIN_EMAIL`
-- `RESEND_API_KEY`
-- `AIRTABLE_BASE_ID` optional
-- `AIRTABLE_API_KEY` optional
-- `AIRTABLE_TABLE_NAME` optional, defaults to `Contacts`
-- `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` optional
-- `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
-- `TURNSTILE_SECRET_KEY`
-
-## Deployment
-
-See [`docs/deployment.md`](docs/deployment.md) for staging setup, production environment variables, smoke tests, and Cloudflare notes. Vercel is the preferred first staging target because this project includes a Next.js API route.
-
-## SEO Checklist (Google + Baidu)
-
-After go-live:
-
-1. Verify these URLs are publicly accessible:
-   - `https://texasinstituteofai.org/robots.txt`
-   - `https://texasinstituteofai.org/sitemap.xml`
-   - `https://texasinstituteofai.org/en`
-   - `https://texasinstituteofai.org/zh`
-2. Submit sitemap in Google Search Console.
-3. Submit sitemap/links in Baidu Search Resource Platform.
-4. Keep pages crawlable (no login wall, no `noindex`).
-
-## Scripts
-
-```bash
-npm run dev
+```sh
+npm test
 npm run lint
+npm run typecheck
 npm run build
-npm run start
+npm run smoke
+npm run check:limits
+npm run deploy -- --dry-run
+npm audit
 ```
+
+`npm run start` serves the built site locally. The smoke suite exercises both languages, canonical URLs, crawler endpoints, localized errors, client assets and the contact API. Delivery tests intercept provider requests inside a local Workers runtime.
+
+## Deploy
+
+Connect the repository root and production branch `main` to Workers Builds. Enter `npm run build` for **Build command** and `npm run deploy` for **Deploy command**. The latter uploads the existing build. See the [deployment guide](docs/deployment.md) for the required settings, secrets, Free limits and production verification.

@@ -233,14 +233,14 @@ npm install gray-matter next-mdx-remote resend zod
 
 ```env
 # 已有
-NEXT_PUBLIC_SITE_URL=https://texasinstituteofai.org
+NEXT_PUBLIC_SITE_URL=https://texasaiinstitute.org
 
 # 新增
 RESEND_API_KEY=re_xxxxxxxxxxxx
 AIRTABLE_API_KEY=patxxxxxxxxxxxx
 AIRTABLE_BASE_ID=appxxxxxxxxxxxx
 AIRTABLE_TABLE_NAME=Contacts
-ADMIN_EMAIL=admin@texasinstituteofai.org
+ADMIN_EMAIL=admin@texasaiinstitute.org
 ```
 
 ---

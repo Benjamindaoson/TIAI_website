@@ -26,7 +26,7 @@ export async function generateMetadata({
 
 export default async function IsPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
-  const t = await getTranslations('Programs.information-systems')
+  const t = await getTranslations({ locale: lang, namespace: 'Programs.information-systems' })
   return (
     <ProgramPage
       lang={lang}

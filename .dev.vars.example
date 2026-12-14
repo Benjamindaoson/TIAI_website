@@ -1,0 +1,7 @@
+# Local workerd runtime only. Copy to .dev.vars and use test credentials.
+ADMIN_EMAIL=
+RESEND_API_KEY=
+TURNSTILE_SECRET_KEY=
+# Required only when ENABLE_AIRTABLE=true in the build environment.
+AIRTABLE_BASE_ID=
+AIRTABLE_API_KEY=

@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { getSiteUrl } from '@/lib/site'
 import { localizedHref } from '@/lib/routes'
 
+export const dynamic = 'force-dynamic'
+
 const POSTS_PER_PAGE = 8
 
 export async function generateMetadata({
@@ -42,7 +44,7 @@ export default async function BlogPage({
 }) {
   const { lang } = await params
   const { page: pageParam } = await searchParams
-  const t = await getTranslations('Blog')
+  const t = await getTranslations({ locale: lang, namespace: 'Blog' })
   const allPosts = getAllPostMeta(lang)
   const totalPages = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE))
   const parsed = parseInt(pageParam ?? '1', 10)

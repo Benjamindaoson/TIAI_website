@@ -26,7 +26,7 @@ export async function generateMetadata({
 
 export default async function AiMlPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
-  const t = await getTranslations('Programs.ai-ml')
+  const t = await getTranslations({ locale: lang, namespace: 'Programs.ai-ml' })
   return (
     <ProgramPage
       lang={lang}

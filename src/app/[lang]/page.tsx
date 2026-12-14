@@ -179,13 +179,13 @@ export default async function Home({
               <p className="mt-3 leading-7 text-slate-300">{t("contactAddressBody")}</p>
             </article>
             <div className="space-y-3 text-sm text-amber-300">
-              <a href="mailto:partnerships@texasinstituteofai.org" className="block border border-amber-500/30 px-4 py-3 hover:bg-amber-500/10">
+              <a href="mailto:partnerships@texasaiinstitute.org" className="block border border-amber-500/30 px-4 py-3 hover:bg-amber-500/10">
                 {t("contactMail1")}
               </a>
-              <a href="mailto:faculty@texasinstituteofai.org" className="block border border-amber-500/30 px-4 py-3 hover:bg-amber-500/10">
+              <a href="mailto:faculty@texasaiinstitute.org" className="block border border-amber-500/30 px-4 py-3 hover:bg-amber-500/10">
                 {t("contactMail2")}
               </a>
-              <a href="mailto:admissions@texasinstituteofai.org" className="block border border-amber-500/30 px-4 py-3 hover:bg-amber-500/10">
+              <a href="mailto:admissions@texasaiinstitute.org" className="block border border-amber-500/30 px-4 py-3 hover:bg-amber-500/10">
                 {t("contactMail3")}
               </a>
             </div>

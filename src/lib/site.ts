@@ -26,5 +26,5 @@ export function isLocale(value: string): value is Locale {
 }
 
 export function getSiteUrl() {
-  return process.env.NEXT_PUBLIC_SITE_URL || "https://texasinstituteofai.org";
+  return process.env.NEXT_PUBLIC_SITE_URL || "https://texasaiinstitute.org";
 }

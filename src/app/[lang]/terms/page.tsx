@@ -8,7 +8,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: isZh ? '服务条款 | TIAI' : 'Terms of Service | TIAI',
     robots: { index: false, follow: false },
-    alternates: { canonical: `${siteUrl}/${lang}/terms` },
+    alternates: {
+      canonical: `${siteUrl}/${lang}/terms`,
+      languages: { en: `${siteUrl}/en/terms`, zh: `${siteUrl}/zh/terms` },
+    },
   }
 }
 
@@ -32,7 +35,7 @@ export default async function TermsPage({ params }: { params: Promise<{ lang: st
           <h2>免责声明</h2>
           <p>本网站按现状提供，不附带任何明示或暗示的保证。TIAI 不对因使用本网站而产生的任何损失承担责任。</p>
           <h2>联系我们</h2>
-          <p>如有服务条款相关问题，请发送邮件至 info@texasinstituteofai.org。</p>
+          <p>如有服务条款相关问题，请发送邮件至 info@texasaiinstitute.org。</p>
         </>
       ) : (
         <>
@@ -47,7 +50,7 @@ export default async function TermsPage({ params }: { params: Promise<{ lang: st
           <h2>Disclaimer</h2>
           <p>This website is provided as-is without any express or implied warranties. TIAI is not liable for any loss arising from the use of this website.</p>
           <h2>Contact</h2>
-          <p>For questions about these Terms of Service, email info@texasinstituteofai.org.</p>
+          <p>For questions about these Terms of Service, email info@texasaiinstitute.org.</p>
         </>
       )}
     </article>

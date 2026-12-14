@@ -8,7 +8,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: isZh ? '隐私政策 | TIAI' : 'Privacy Policy | TIAI',
     robots: { index: false, follow: false },
-    alternates: { canonical: `${siteUrl}/${lang}/privacy` },
+    alternates: {
+      canonical: `${siteUrl}/${lang}/privacy`,
+      languages: { en: `${siteUrl}/en/privacy`, zh: `${siteUrl}/zh/privacy` },
+    },
   }
 }
 
@@ -30,7 +33,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
           <h2>Cookie</h2>
           <p>本网站使用功能性 Cookie 记录您的语言偏好。您可以通过浏览器设置拒绝 Cookie。</p>
           <h2>联系我们</h2>
-          <p>如有隐私相关问题，请发送邮件至 privacy@texasinstituteofai.org。</p>
+          <p>如有隐私相关问题，请发送邮件至 privacy@texasaiinstitute.org。</p>
         </>
       ) : (
         <>
@@ -43,7 +46,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
           <h2>Cookies</h2>
           <p>This website uses functional cookies to remember your language preference. You may disable cookies through your browser settings.</p>
           <h2>Contact</h2>
-          <p>For privacy-related questions, email privacy@texasinstituteofai.org.</p>
+          <p>For privacy-related questions, email privacy@texasaiinstitute.org.</p>
         </>
       )}
     </article>

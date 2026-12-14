@@ -16,25 +16,25 @@ describe("sitemap", () => {
     const { default: sitemap } = await import("./sitemap");
     const urls = sitemap().map((entry) => entry.url);
 
-    expect(urls).toContain("https://texasinstituteofai.org/en/university-partnerships");
-    expect(urls).toContain("https://texasinstituteofai.org/zh/university-partnerships");
-    expect(urls).toContain("https://texasinstituteofai.org/en/for-students");
-    expect(urls).toContain("https://texasinstituteofai.org/zh/for-students");
-    expect(urls).toContain("https://texasinstituteofai.org/en/admissions");
-    expect(urls).toContain("https://texasinstituteofai.org/zh/admissions");
-    expect(urls).toContain("https://texasinstituteofai.org/en/institutional-disclosures");
-    expect(urls).toContain("https://texasinstituteofai.org/zh/institutional-disclosures");
-    expect(urls).toContain("https://texasinstituteofai.org/en/blog/welcome");
-    expect(urls).toContain("https://texasinstituteofai.org/zh/blog/welcome");
+    expect(urls).toContain("https://texasaiinstitute.org/en/university-partnerships");
+    expect(urls).toContain("https://texasaiinstitute.org/zh/university-partnerships");
+    expect(urls).toContain("https://texasaiinstitute.org/en/for-students");
+    expect(urls).toContain("https://texasaiinstitute.org/zh/for-students");
+    expect(urls).toContain("https://texasaiinstitute.org/en/admissions");
+    expect(urls).toContain("https://texasaiinstitute.org/zh/admissions");
+    expect(urls).toContain("https://texasaiinstitute.org/en/institutional-disclosures");
+    expect(urls).toContain("https://texasaiinstitute.org/zh/institutional-disclosures");
+    expect(urls).toContain("https://texasaiinstitute.org/en/blog/welcome");
+    expect(urls).toContain("https://texasaiinstitute.org/zh/blog/welcome");
   });
 
   it("adds hreflang alternates for localized static pages", async () => {
     const { default: sitemap } = await import("./sitemap");
-    const admissions = sitemap().find((entry) => entry.url === "https://texasinstituteofai.org/en/admissions");
+    const admissions = sitemap().find((entry) => entry.url === "https://texasaiinstitute.org/en/admissions");
 
     expect(admissions?.alternates?.languages).toEqual({
-      en: "https://texasinstituteofai.org/en/admissions",
-      zh: "https://texasinstituteofai.org/zh/admissions",
+      en: "https://texasaiinstitute.org/en/admissions",
+      zh: "https://texasaiinstitute.org/zh/admissions",
     });
   });
 });

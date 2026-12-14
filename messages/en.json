@@ -82,9 +82,9 @@
     "contactBody": "For partnership, faculty, or admissions inquiries, contact the team directly and we will respond with next steps.",
     "contactAddressTitle": "Mailing Address",
     "contactAddressBody": "Texas Institute of Artificial Intelligence\n5900 Balcones Drive, Suite 100\nAustin, TX 78731\nUnited States",
-    "contactMail1": "Institutional Partnership | partnerships@texasinstituteofai.org",
-    "contactMail2": "Faculty & Advisors | faculty@texasinstituteofai.org",
-    "contactMail3": "Student Inquiry | admissions@texasinstituteofai.org"
+    "contactMail1": "Institutional Partnership | partnerships@texasaiinstitute.org",
+    "contactMail2": "Faculty & Advisors | faculty@texasaiinstitute.org",
+    "contactMail3": "Student Inquiry | admissions@texasaiinstitute.org"
   },
   "Footer": {
     "address": "Texas, USA",
@@ -326,7 +326,7 @@
     "submit": "Send Message",
     "sending": "Sending...",
     "successMessage": "Thank you! We will be in touch within 2 business days.",
-    "errorMessage": "We could not send your message right now. Please email partnerships@texasinstituteofai.org or try again later.",
+    "errorMessage": "We could not send your message right now. Please email partnerships@texasaiinstitute.org or try again later.",
     "privacyConsent": "I agree that TIAI may use my information to respond to this inquiry in accordance with the <privacy>Privacy Policy</privacy> and <disclosures>Institutional Disclosures</disclosures>.",
     "privacyConsentError": "Please confirm the privacy consent before submitting."
   },

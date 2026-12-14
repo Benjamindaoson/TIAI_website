@@ -18,8 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function AboutPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
-  void lang
-  const t = await getTranslations('About')
+  const t = await getTranslations({ locale: lang, namespace: 'About' })
   const values = [
     { title: t('value1Title'), body: t('value1Body') },
     { title: t('value2Title'), body: t('value2Body') },

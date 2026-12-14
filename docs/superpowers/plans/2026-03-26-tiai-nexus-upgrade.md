@@ -62,7 +62,7 @@
   AIRTABLE_API_KEY=patxxxxxxxxxxxx
   AIRTABLE_BASE_ID=appxxxxxxxxxxxx
   AIRTABLE_TABLE_NAME=Contacts
-  ADMIN_EMAIL=admin@texasinstituteofai.org
+  ADMIN_EMAIL=admin@texasaiinstitute.org
   ```
 
 - [ ] **Step 4: Commit**
@@ -693,7 +693,7 @@
 
     // Send email notification
     await resend.emails.send({
-      from: 'TIAI Contact <noreply@texasinstituteofai.org>',
+      from: 'TIAI Contact <noreply@texasaiinstitute.org>',
       to: adminEmail,
       subject: `New contact form submission: ${program}`,
       text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone ?? 'N/A'}\nProgram: ${program}\nLang: ${lang}\n\n${message}`,

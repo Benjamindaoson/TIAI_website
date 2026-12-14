@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { getPost, getAllSlugs } from '@/lib/mdx'
-import { MDXRemote } from 'next-mdx-remote/rsc'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
@@ -47,7 +46,7 @@ export default async function BlogPostPage({
   params: Promise<{ lang: string; slug: string }>
 }) {
   const { lang, slug } = await params
-  const t = await getTranslations('Blog')
+  const t = await getTranslations({ locale: lang, namespace: 'Blog' })
 
   let post = getPost(slug, lang)
   let isFallback = false
@@ -73,7 +72,7 @@ export default async function BlogPostPage({
       <h1 className="text-4xl font-bold text-slate-100 mt-2 mb-4">{post!.title}</h1>
       <p className="text-slate-400 text-sm mb-8">By {post!.author}</p>
       <div className="prose prose-invert prose-slate max-w-none">
-        <MDXRemote source={post!.content} />
+        <post.Content />
       </div>
     </article>
   )

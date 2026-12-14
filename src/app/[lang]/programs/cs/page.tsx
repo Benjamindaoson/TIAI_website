@@ -26,7 +26,7 @@ export async function generateMetadata({
 
 export default async function CsPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params
-  const t = await getTranslations('Programs.cs')
+  const t = await getTranslations({ locale: lang, namespace: 'Programs.cs' })
   return (
     <ProgramPage
       lang={lang}

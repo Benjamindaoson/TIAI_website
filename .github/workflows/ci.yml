@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NEXT_TELEMETRY_DISABLED: "1"
-      NEXT_PUBLIC_SITE_URL: "https://example.com"
+      NEXT_PUBLIC_SITE_URL: "https://texasaiinstitute.org"
 
     steps:
       - name: Checkout
@@ -26,7 +26,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -38,8 +38,20 @@ jobs:
       - name: Run lint
         run: npm run lint
 
+      - name: Typecheck
+        run: npm run typecheck
+
       - name: Build
         run: npm run build
 
-      - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=moderate
+      - name: Verify production Worker and contact delivery
+        run: npm run smoke
+
+      - name: Validate deployment without uploading
+        run: npm run deploy -- --dry-run
+
+      - name: Check Workers Free resource limits
+        run: npm run check:limits
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=moderate

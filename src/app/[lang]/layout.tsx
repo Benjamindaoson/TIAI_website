@@ -1,13 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
 import Analytics from "@/components/Analytics";
-import { getSiteUrl, isLocale } from "@/lib/site";
+import { getSiteUrl, isLocale, locales } from "@/lib/site";
+
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+  return locales.map(lang => ({ lang }));
+}
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -72,12 +78,13 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = await getMessages();
+  setRequestLocale(locale);
+  const messages = await getMessages({ locale });
 
   return (
     <html lang={locale}>
       <body className="antialiased min-h-screen flex flex-col bg-slate-950">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           <Header locale={locale} />
           <main className="flex-grow">{children}</main>
           <Footer />
